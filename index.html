@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bevor es losgeht – Vertiefung | Miteinander</title>
+<style>
+  :root {
+    --sig: #2C6B56;
+    --sig-dark: #1c463690;
+    --paper: #f4efe6;
+    --ink: #16241f;
+    --muted: #52635c;
+    --card: #ffffff;
+    --line: rgba(44,107,86,.25);
+    --gold: #b5893f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1613;
+      --ink: #eef3ef;
+      --muted: #a9b8b1;
+      --card: #17211d;
+      --line: rgba(120,180,160,.28);
+      --gold: #d9b876;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+
+  .hero {
+    background:
+      linear-gradient(rgba(44,107,86,.76), rgba(44,107,86,.76)),
+      url("cover-pattern.png");
+    background-size: 420px, 420px;
+    background-repeat: repeat, repeat;
+    color: #fff;
+    padding: 50px 24px 60px;
+    text-align: left;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 800; color: #d9e9e0; margin-bottom: 10px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { max-width: 640px; color: #e3efe9; font-weight: 500; font-size: 1.08rem; }
+
+  h2 { font-size: 1.5rem; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+  h2 svg { flex-shrink: 0; }
+
+  section { margin: 48px 0; }
+
+  /* timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 20px; }
+  .tl-step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; position: relative; padding-bottom: 28px; }
+  .tl-step:last-child { padding-bottom: 0; }
+  .tl-dot { width: 44px; height: 44px; border-radius: 50%; background: var(--sig); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .tl-step:not(:last-child)::before {
+    content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line);
+  }
+  .tl-content strong { display: block; margin-bottom: 4px; font-size: 1.05rem; }
+  .tl-content p { margin: 0; color: var(--muted); }
+
+  /* card grid */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card svg { margin-bottom: 10px; }
+  .card strong { display: block; margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* warning cards */
+  .warn-cards { display: grid; gap: 12px; margin-top: 18px; }
+  .warn-card { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .warn-card > div { padding: 16px 18px; }
+  .warn-card .said { background: var(--card); }
+  .warn-card .real { background: var(--sig); color: #fff; }
+  .warn-card .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .75; display: block; margin-bottom: 4px; }
+
+  /* quote cards */
+  .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+  .quote { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px 14px 14px 4px; padding: 16px 18px; }
+  .quote .use { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .quote p { margin: 0; font-style: italic; }
+
+  .linklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+  .linklist a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--ink); }
+  .linklist strong { display: block; color: var(--sig); }
+  @media (prefers-color-scheme: dark) { .linklist strong { color: var(--gold); } }
+  .linklist span { color: var(--muted); font-size: .92rem; }
+
+  .closing {
+    background:
+      linear-gradient(rgba(44,107,86,.76), rgba(44,107,86,.76)),
+      url("cover-pattern.png");
+    background-size: 420px;
+    background-repeat: repeat;
+    color: #fff; border-radius: 20px; padding: 34px; text-align: center;
+  }
+  .closing h2 { justify-content: center; }
+  .closing p { max-width: 560px; margin: 0 auto; color: #e3efe9; }
+  .stamp { display: inline-block; margin-top: 16px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 20px; }
+
+  @media (max-width: 640px) {
+    .cards, .quotes, .linklist { grid-template-columns: 1fr; }
+    .warn-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Miteinander · Kapitel 1 · Teil 1 · Vertiefung</p>
+    <h1>Bevor es losgeht</h1>
+    <p class="lead">Gefälschte Profile erkennen, Warnsignale lesen, und was du sagst, wenn du raus willst. Fünf Minuten, die schützen.</p>
+  </div>
+</div>
+
+<main>
+
+  <section id="scams">
+    <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Wie ein Romance Scam abläuft</h2>
+    <div class="timeline">
+      <div class="tl-step">
+        <div class="tl-dot">1</div>
+        <div class="tl-content"><strong>Schnelle, grosse Gefühle</strong><p>Liebe, Zukunftspläne, Kosenamen, innerhalb weniger Tage. Schmeichelhaft, aber die häufigste Masche überhaupt.</p></div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">2</div>
+        <div class="tl-content"><strong>Ausreden gegen ein Treffen</strong><p>Ölplattform, Militäreinsatz, Erbschaftsangelegenheit. Immer plausibel, nie überprüfbar.</p></div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">3</div>
+        <div class="tl-content"><strong>Die erste kleine Bitte</strong><p>Ein Gutschein, ein kleiner Betrag. Wer einmal zahlt, zahlt mit höherer Wahrscheinlichkeit wieder.</p></div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">4</div>
+        <div class="tl-content"><strong>Eskalation</strong><p>Flugtickets, Zollgebühren, Notfälle. Die Beträge wachsen mit den Geschichten.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pruefen">
+    <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M21 21l-5.5-5.5M7 10l2 2 4-4"/></svg>Selber nachprüfen, vier Schritte</h2>
+    <div class="cards">
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--sig)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+        <strong>Bildrückwärtssuche</strong>
+        <p>Profilbild bei Google Bilder oder TinEye hochladen. Taucht es unter anderem Namen auf, ist es gefälscht.</p>
+      </div>
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--sig)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <strong>Profil-Check</strong>
+        <p>Wenige Fotos, keine echten Freunde, neues Konto. Einzeln harmlos, zusammen ein Muster.</p>
+      </div>
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--sig)" stroke-width="2"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg>
+        <strong>Der Videocall-Test</strong>
+        <p>Früh vorschlagen. Echte Menschen sagen zu. Dauerhafte technische Ausreden sind ein Warnsignal.</p>
+      </div>
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--sig)" stroke-width="2"><path d="M12 2v20M2 12h20" opacity="0"/><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        <strong>Geschichte gegenprüfen</strong>
+        <p>Firma, Einheit oder Jobbezeichnung kurz suchen. Details ergeben oft keinen Sinn.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="signale">
+    <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Was gesagt wird, was es ist</h2>
+    <div class="warn-cards">
+      <div class="warn-card">
+        <div class="said"><span class="tag">Wird gesagt</span>„Eifersucht zeigt doch, wie wichtig du mir bist."</div>
+        <div class="real"><span class="tag">Ist wirklich</span>Kontrollbedürfnis, keine Zuneigung.</div>
+      </div>
+      <div class="warn-card">
+        <div class="said"><span class="tag">Wird gesagt</span>„Ich will einfach mehr Zeit mit dir."</div>
+        <div class="real"><span class="tag">Ist wirklich</span>Beginnende Isolation von Freunden.</div>
+      </div>
+      <div class="warn-card">
+        <div class="said"><span class="tag">Wird gesagt</span>„Ich mache mir nur Sorgen um dich."</div>
+        <div class="real"><span class="tag">Ist wirklich</span>Kontrolle über Handy, Kleidung, Aufenthaltsort.</div>
+      </div>
+    </div>
+    <p style="color:var(--muted); margin-top:16px">Ein Signal beweist nichts. Mehrere Signale früh in einer Beziehung sind ein Grund, mit jemandem darüber zu reden.</p>
+  </section>
+
+  <section>
+    <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Sätze für den Ausstieg</h2>
+    <div class="quotes">
+      <div class="quote"><div class="use">Bei Geldforderungen</div><p>„Ich gebe kein Geld an Menschen, die ich nicht persönlich getroffen habe."</p></div>
+      <div class="quote"><div class="use">Bei Drängen auf ein Treffen</div><p>„Ich nehme mir die Zeit, die ich brauche."</p></div>
+      <div class="quote"><div class="use">Für den kompletten Ausstieg</div><p>„Ich beende den Kontakt. Bitte schreib mir nicht mehr." Danach blockieren.</p></div>
+      <div class="quote"><div class="use">Bei Kontrollverhalten</div><p>„Ich entscheide selbst, mit wem ich Zeit verbringe."</p></div>
+    </div>
+  </section>
+
+  <section id="anlaufstellen">
+    <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Anlaufstellen</h2>
+    <div class="linklist">
+      <a href="https://www.cybercrimepolice.ch" target="_blank" rel="noopener"><strong>Kobik</strong><span>Meldestelle für Internetkriminalität, national, kostenlos.</span></a>
+      <a href="https://www.opferhilfe-schweiz.ch" target="_blank" rel="noopener"><strong>Kantonale Opferhilfe</strong><span>Kostenlos, vertraulich, unabhängig vom Aufenthaltsstatus.</span></a>
+      <a href="https://www.147.ch" target="_blank" rel="noopener"><strong>Pro Juventute 147</strong><span>Beratung für Jugendliche, gratis und anonym.</span></a>
+      <a href="https://tineye.com" target="_blank" rel="noopener"><strong>TinEye</strong><span>Bildrückwärtssuche gegen gestohlene Profilfotos.</span></a>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Mündigkeit verdienst du dir</h2>
+    <p>Kennenlernen soll Freude machen, nicht Angst. Diese Seite gibt dir das Handwerk, ein Muster zu erkennen, bevor es dich etwas kostet.</p>
+    <span class="stamp">Rechtsstand 2026</span>
+  </section>
+
+</main>
+
+<footer>Ganz normales Alltagswissen · Miteinander · Vertiefung zu „Bevor es losgeht"</footer>
+
+</body>
+</html>
